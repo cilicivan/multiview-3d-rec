@@ -1,0 +1,71 @@
+name: mvr
+
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.10
+  - pip
+
+  # ---- PyTorch with CUDA 12.4 ----
+  - pytorch=2.4.1
+  - torchvision=0.19.1
+  - torchaudio=2.4.1
+  - pytorch-cuda=12.4
+
+  # ---- numpy<2 required (opencv + other packages break with numpy>=2) ----
+  - numpy<2
+
+  # ---- opencv from conda-forge avoids pip opencv conflicts ----
+  - opencv
+
+  # ---- system-level deps (conda handles native libs cleanly) ----
+  - scipy
+  - pandas
+  - matplotlib
+  - pillow>=10.2
+  - imageio
+  - tqdm
+  - requests
+  - h5py
+  - tabulate
+  - termcolor
+  - pytables   # 'tables' package; needs libhdf5 which conda handles
+
+  - pip:
+
+      # ---- services ----
+      - fastapi
+      - uvicorn[standard]
+      - orjson
+
+      # ---- huggingface ----
+      - huggingface-hub>=0.22
+      - safetensors
+
+      # ---- vision ----
+      - pillow-heif
+
+      # ---- UniK3D specific ----
+      - einops>=0.7
+      - timm
+      - protobuf>=4.25.3
+      - wandb
+      - triton>=2.4.0
+      - xformers>=0.0.26
+
+      # ---- MapAnything specific ----
+      - hydra-core
+      - natsort
+      - plyfile
+      - python-box
+      - tensorboard
+      - uniception==0.1.6
+      # rerun-sdk intentionally omitted (caused runtime issues)
+
+      # ---- geometry / point clouds ----
+      - trimesh
+      - open3d
